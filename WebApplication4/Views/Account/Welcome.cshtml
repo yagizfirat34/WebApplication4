@@ -1,0 +1,275 @@
+@{
+    ViewData["Title"] = "Hoşgeldiniz";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .welcome-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 600px;
+            padding: 50px 40px;
+            text-align: center;
+            animation: zoomIn 0.6s ease-out;
+        }
+
+        @@keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .welcome-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease-in-out;
+        }
+
+        @@keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .welcome-title {
+            color: #667eea;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .welcome-subtitle {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .welcome-username {
+            color: #764ba2;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .welcome-message {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .user-info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .user-info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .user-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .user-info-label {
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-info-value {
+            color: #333;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 87, 108, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        @@media (max-width: 600px) {
+            .welcome-container {
+                padding: 40px 25px;
+            }
+
+            .welcome-title {
+                font-size: 32px;
+            }
+
+            .welcome-username {
+                font-size: 22px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="welcome-icon">🎉</div>
+        <h1 class="welcome-title">Hoşgeldiniz!</h1>
+        <h2 class="welcome-subtitle">Merhaba,</h2>
+        <div class="welcome-username">@ViewBag.AdSoyad</div>
+        <p class="welcome-message">
+            Sisteme başarıyla giriş yaptınız. Hesabınız aktif ve kullanıma hazır. 
+            İyi çalışmalar dileriz! 🚀
+        </p>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number">@DateTime.Now.ToString("dd")</div>
+                <div class="stat-label">Gün</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">@DateTime.Now.ToString("HH:mm")</div>
+                <div class="stat-label">Saat</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">✓</div>
+                <div class="stat-label">Aktif</div>
+            </div>
+        </div>
+
+        <div class="user-info-card">
+            <div class="user-info-item">
+                <span class="user-info-label">👤 Kullanıcı Adı:</span>
+                <span class="user-info-value">@ViewBag.KullanıcıAdı</span>
+            </div>
+            <div class="user-info-item">
+                <span class="user-info-label">📅 Giriş Tarihi:</span>
+                <span class="user-info-value">@DateTime.Now.ToString("dd MMMM yyyy")</span>
+            </div>
+            <div class="user-info-item">
+                <span class="user-info-label">🕐 Giriş Saati:</span>
+                <span class="user-info-value">@DateTime.Now.ToString("HH:mm:ss")</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-primary">
+                🏠 Ana Sayfa
+            </a>
+            <form asp-action="Logout" method="post" style="display: inline;">
+                <button type="submit" class="btn btn-secondary">
+                    🚪 Çıkış Yap
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

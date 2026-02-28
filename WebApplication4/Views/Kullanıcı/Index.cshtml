@@ -1,0 +1,52 @@
+﻿@model WebApplication4.Models.Kullanıcı
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+
+    <h2>Kullanıcı Kayıt Formu</h2>
+
+    <form asp-action="Index" method="post">
+        <div class="form-grup">
+            <label asp-for="AdSoyad"></label>
+            <input asp-for="AdSoyad" />
+            <span asp-validation-for="AdSoyad" class="hata-mesaji"></span>
+        </div>
+
+        <div class="form-grup">
+            <label asp-for="KullanıcıAdı"></label>
+            <input asp-for="KullanıcıAdı" />
+            <span asp-validation-for="KullanıcıAdı" class="hata-mesaji"></span>
+        </div>
+
+        <div class="form-grup">
+            <label asp-for="Yaş"></label>
+            <input asp-for="Yaş" type="number" />
+            <span asp-validation-for="Yaş" class="hata-mesaji"></span>
+        </div>
+
+        <div class="form-grup">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" />
+            <span asp-validation-for="Email" class="hata-mesaji"></span>
+        </div>
+
+        <div class="form-grup">
+            <label asp-for="Şifre"></label>
+            <input asp-for="Şifre" type="password" />
+            <span asp-validation-for="Şifre" class="hata-mesaji"></span>
+        </div>
+
+        <button type="submit">Kaydet</button>
+    </form>
+
+</body>
+</html>
